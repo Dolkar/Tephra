@@ -99,6 +99,7 @@ std::unique_ptr<Buffer> JobLocalBufferAllocator::allocateBackingBuffer(
         backingBufferSetup.usage |= BufferUsage::AccelerationStructureInputKHR;
         backingBufferSetup.vkAdditionalUsage |= VK_BUFFER_USAGE_ACCELERATION_STRUCTURE_STORAGE_BIT_KHR;
     }
+    backingBufferSetup.additionalAlignment = BufferImpl::MaxRequiredAlignment;
 
     auto [bufferHandleLifeguard, allocationHandleLifeguard] = deviceImpl->getMemoryAllocator()->allocateBuffer(
         backingBufferSetup, memoryPreference);

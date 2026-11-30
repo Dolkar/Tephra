@@ -149,6 +149,7 @@ uint64_t BufferImpl::getRequiredViewAlignment_(
         alignment = tp::max(alignment, accelerationStructureInputAlignment);
     }
 
+    TEPHRA_ASSERT(alignment <= MaxRequiredAlignment);
     return alignment;
 }
 

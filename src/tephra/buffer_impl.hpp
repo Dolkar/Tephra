@@ -94,6 +94,10 @@ public:
         BufferUsageMask usage,
         uint32_t userAlignment);
 
+    // The maximum alignment requirement for buffers. Vulkan will not ask for larger alignment than this and users
+    // shouldn't either.
+    static constexpr uint64_t MaxRequiredAlignment = 256;
+
     TEPHRA_MAKE_NONCOPYABLE(BufferImpl);
     TEPHRA_MAKE_NONMOVABLE(BufferImpl);
     ~BufferImpl();
